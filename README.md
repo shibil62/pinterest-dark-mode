@@ -1,6 +1,7 @@
 # Pinterest Dark Mode
 
 A lightweight Chrome extension that adds a clean dark mode to Pinterest. Pins, photos and videos keep their true colors while the interface turns dark.
+Unofficial extension, not affiliated with or endorsed by Pinterest.
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
