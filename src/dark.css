@@ -1,0 +1,36 @@
+/* Pinterest Dark Mode
+   Pinterest uses hashed class names that change often, so instead of
+   overriding colors one by one, we invert the page and then flip the
+   media back so pins look natural. */
+
+html.pdm-on {
+  background: #fff;                       /* becomes near-black after invert */
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Re-invert media so photos keep their real colors */
+html.pdm-on img,
+html.pdm-on video,
+html.pdm-on canvas,
+html.pdm-on picture,
+html.pdm-on svg image,
+html.pdm-on iframe,
+html.pdm-on [style*="background-image"] {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Avoid double-flipping elements nested inside an already-flipped one */
+html.pdm-on [style*="background-image"] img,
+html.pdm-on picture img,
+html.pdm-on [style*="background-image"] [style*="background-image"] {
+  filter: none;
+}
+
+/* Softer, easier-on-the-eyes pin loading placeholders */
+html.pdm-on [data-test-id="pin"] { background-color: transparent; }
+
+/* Dark scrollbars */
+html.pdm-on { color-scheme: dark; }
+html.pdm-on ::-webkit-scrollbar { width: 12px; height: 12px; }
+html.pdm-on ::-webkit-scrollbar-track { background: #fff; }
+html.pdm-on ::-webkit-scrollbar-thumb { background: #c9c9c9; border-radius: 8px; }
